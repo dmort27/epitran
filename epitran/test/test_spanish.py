@@ -27,3 +27,26 @@ class TestSpanish(unittest.TestCase):
 
     def test_sabado(self):
         self._derivation(u'sábado', u'sabado')
+
+    def test_gu_before_consonant(self):
+        self._derivation(u"gusta", u"ɡusta")
+        self._derivation(u"algunos", u"alɡunos")
+        self._derivation(u"según", u"seɡun")
+
+    def test_gu_before_vowel(self):
+        self._derivation(u"agua", u"aɡwa")
+        self._derivation(u"antiguo", u"antiɡwo")
+        self._derivation(u"guerra", u"ɡera")
+        self._derivation(u"guía", u"ɡia")
+        self._derivation(u"pingüino", u"pinɡwino")
+
+
+class TestSpanishEU(unittest.TestCase):
+    def setUp(self):
+        self.epi = epitran.Epitran(u"spa-Latn-eu")
+
+    def test_gu_before_consonant(self):
+        self.assertEqual(self.epi.transliterate(u"gusta"), u"ɡusta")
+
+    def test_gu_before_vowel(self):
+        self.assertEqual(self.epi.transliterate(u"agua"), u"aɡwa")
