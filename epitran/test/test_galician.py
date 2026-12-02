@@ -1,7 +1,7 @@
 
 
-import unittest
 import unicodedata
+import unittest
 
 import epitran
 
