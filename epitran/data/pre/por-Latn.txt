@@ -32,8 +32,8 @@ r -> ʁ / #|(::vowel::)(::consonant::)　_
 i -> y / (::vowel::) _ (::vowel::)
 o -> ow / _ (::vowel::)
 
-% H-deletion
-h -> 0 / _
+% H-deletion (but not the <h> of the digraphs <ch>, <lh> and <nh>)
+h -> 0 / (?<![cln]) _
 
 % Nasal reduction
 m|n -> ̃ / (::vowel::) _ #
