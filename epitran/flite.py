@@ -13,7 +13,6 @@ import regex as re
 from epitran.ligaturize import ligaturize
 from epitran.puncnorm import PuncNorm
 
-logging.basicConfig(level=logging.CRITICAL)
 logger = logging.getLogger('epitran')
 
 

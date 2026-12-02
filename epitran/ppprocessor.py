@@ -1,12 +1,9 @@
 
-import logging
 import os.path
 from importlib import resources
 from pathlib import Path
 
 from epitran.rules import Rules
-
-logging.basicConfig(level=logging.DEBUG)
 
 
 class PrePostProcessor:
