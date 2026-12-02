@@ -144,6 +144,21 @@ Preprocessing the inputs words to allow for straightforward grapheme-to-phoneme 
 
 For information on writing new pre- and post-processors, see the section on "[Extending Epitran with map files, preprocessors and postprocessors](#extending-epitran)", below.
 
+### Logging
+
+Epitran uses the standard `logging` module through a logger named `epitran` and does not configure logging for your application. By default it emits warnings only. To see how a word is processed (e.g. the text after each preprocessing step), configure a handler and set the level of the `epitran` logger:
+
+```python
+import logging
+import epitran
+
+logging.basicConfig()  # or any other handler you prefer
+logging.getLogger('epitran').setLevel(logging.DEBUG)
+
+epi = epitran.Epitran('fra-Latn')
+epi.transliterate('mère')
+```
+
 ## Using the ```epitran.vector``` Module
 
 The ```epitran.vector``` module is also very simple. It contains one class, ```VectorsWithIPASpace```, including one method of interest, ```word_to_segs```:
