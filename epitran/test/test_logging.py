@@ -15,7 +15,7 @@ class TestLogging(unittest.TestCase):
             "assert not root.handlers, root.handlers\n"
         )
         result = subprocess.run([sys.executable, '-c', code],
-                                capture_output=True, text=True)
+                                check=False, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_user_can_enable_debug_logging(self):
