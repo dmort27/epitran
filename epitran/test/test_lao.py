@@ -60,3 +60,13 @@ class TestLao(unittest.TestCase):
     def test_kaw(self):
         tr = self.epi.transliterate('ເກ້ົາ')
         self.assertEqual(tr, 'kaw')
+
+    def test_final_yo_after_o_vowel_is_j(self):
+        # ຍ closing the vowel ອ is /j/ (khoj 'I', noj 'little'), not /ɲ/.
+        self.assertEqual(self.epi.transliterate('ຂ້ອຍ'), 'kʰɔːj')
+        self.assertEqual(self.epi.transliterate('ນ້ອຍ'), 'nɔːj')
+        self.assertEqual(self.epi.transliterate('ຂ້ອຍມັກກາເຟ'), 'kʰɔːjmakkaːfeː')
+
+    def test_initial_yo_still_palatal_nasal(self):
+        self.assertEqual(self.epi.transliterate('ຍາກ'), 'ɲaːk')
+        self.assertEqual(self.epi.transliterate('ພະຍັນຊະນະ'), 'pʰaɲansana')

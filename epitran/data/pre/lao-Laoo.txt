@@ -13,3 +13,6 @@
 % Symbols representing both vowels and consonants
 ອ -> ɔː / (::consonant::) _
 ວ -> uːə̯ / (::consonant::) _
+
+% Final <ຍ> after the vowel <ອ> is /j/ (ຂ້ອຍ, ນ້ອຍ, ຫອຍ), not the initial /ɲ/
+ຍ -> j / ɔː _ #|(::consonant::)(::vowel::)
