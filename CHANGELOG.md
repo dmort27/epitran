@@ -2,6 +2,20 @@
 
 <!-- version list -->
 
+## v1.35.4 (2026-12-02)
+
+### Bug Fixes
+
+- Correct Galician c/ch pronunciation and word-boundary rules
+  ([`9c85bfa`](https://github.com/dmort27/epitran/commit/9c85bfa8272086aed856271f0498f6fa422f1b88))
+
+- Remove rewrite rule replacement limit
+  ([`73ab5a9`](https://github.com/dmort27/epitran/commit/73ab5a9ee77915a6cc5a0cf8579ae49e2186bbb0))
+
+- Transcribe Spanish gu before a consonant as ɡu, not ɡw
+  ([`dbbc983`](https://github.com/dmort27/epitran/commit/dbbc98348aa399792484de764388b6b616248373))
+
+
 ## v1.35.3 (2026-10-08)
 
 
