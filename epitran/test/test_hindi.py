@@ -76,3 +76,15 @@ class TestHindiSchwaDel(unittest.TestCase):
 
     def test_taanadaa(self):  # Nonce
         self._assert_trans('तानदा', 'taːndaː')
+
+    def test_candra_o_independent_vowel(self):
+        # Devanagari ऑ (English loanwords) was passed through untranscribed.
+        self._assert_trans('ऑस्ट्रेलिया', 'ɔsʈrelijaː')
+        self._assert_trans('ऑफिस', 'ɔpʰis')
+
+    def test_candra_o_matra(self):
+        self._assert_trans('कॉलेज', 'kɔled͡ʒ')
+
+    def test_candra_e(self):
+        self._assert_trans('ऍक्ट', 'ækʈə')
+        self._assert_trans('बॅट', 'bæʈ')
