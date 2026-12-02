@@ -50,8 +50,8 @@ e[mn] -> ɑ̃ / _ #|(x|::consonant::)
 e -> ə / _ s?#
 e -> ɛ / _ (s|::silentfinal::)?#
 e -> ɛ / _ (r|l|x|::consonant::){2,}
-e -> ə / (::vowel::).* _
-e -> ə / _ .*(::vowel::)
+e -> ə / (::vowel::).* _ (?!\p{M})
+e -> ə / _ (?!\p{M}).*(::vowel::)
 ə -> 0 / (::vowel::) _
 
 % Make E back into é
