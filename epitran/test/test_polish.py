@@ -1,5 +1,6 @@
 
 
+import unicodedata
 import unittest
 
 import epitran
@@ -68,3 +69,25 @@ class TestPolish(unittest.TestCase):
     def test_akcjonariusz(self):
         tr = self.epi.transliterate('akcjonariusz')
         self.assertEqual(tr, 'akt͡sjɔnarjuʂ')
+
+    def test_rz_digraph_unchanged(self):
+        for word, ipa in (('rzeka', 'ʐɛka'), ('żaba', 'ʐaba'), ('może', 'mɔʐɛ')):
+            with self.subTest(word=word):
+                self.assertEqual(self.epi.transliterate(word), ipa)
+
+    def test_r_followed_by_z_with_diacritic(self):
+        # <ż> and <ź> are single letters, so <rż> is /rʐ/, not <rz> + stray dot.
+        for word, ipa in (('skarżyć', 'skarʐɨt͡ɕ'),
+                          ('drży', 'drʐɨ'),
+                          ('zmarźnięta', 'zmarʑɲɛnta')):
+            for form in ('NFC', 'NFD'):
+                with self.subTest(word=word, form=form):
+                    self.assertEqual(
+                        self.epi.transliterate(unicodedata.normalize(form, word)), ipa)
+
+    def test_digraph_final_z_before_diacritic_keeps_both_letters(self):
+        # Word-final obstruents are devoiced by the postprocessor.
+        for word, ipa in (('rż', 'rʂ'), ('rź', 'rɕ'), ('sż', 'sʂ'),
+                          ('sź', 'sɕ'), ('cż', 't͡sʂ'), ('cź', 't͡sɕ')):
+            with self.subTest(word=word):
+                self.assertEqual(self.epi.transliterate(word), ipa)
