@@ -4,6 +4,14 @@ on:
   push:
     branches: [ master ]
   workflow_dispatch:
+    inputs:
+      publish_tag:
+        description: >-
+          Existing release tag (e.g. v1.36.0) to build and publish to PyPI.
+          Leave empty to run the normal semantic-release job.
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -15,7 +23,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.event.repository.fork == false
+    if: github.event.repository.fork == false && inputs.publish_tag == ''
     environment:
       name: pypi
       url: https://pypi.org/project/epitran/
@@ -89,4 +97,48 @@ jobs:
 
       - name: Publish to PyPI via OIDC
         if: steps.release.outputs.released == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  # Manual: build and publish an already-tagged version (workflow_dispatch with
+  # `publish_tag`). Used when a release was tagged but its PyPI upload failed.
+  publish-tag:
+    if: github.event.repository.fork == false && github.event_name == 'workflow_dispatch' && inputs.publish_tag != ''
+    environment:
+      name: pypi
+      url: https://pypi.org/project/epitran/
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.publish_tag }}
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install build tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build "setuptools>=69" "setuptools-scm[toml]>=8" wheel
+
+      - name: Build artifacts
+        run: python -m build --sdist --wheel
+
+      - name: Check that the built version matches the tag
+        env:
+          TAG: ${{ inputs.publish_tag }}
+        run: |
+          ls dist
+          expected="${TAG#v}"
+          for f in dist/*; do
+            case "$(basename "$f")" in
+              epitran-${expected}.tar.gz|epitran-${expected}-*.whl) ;;
+              *) echo "Unexpected artifact $f for tag $TAG"; exit 1 ;;
+            esac
+          done
+
+      - name: Publish to PyPI via OIDC
         uses: pypa/gh-action-pypi-publish@release/v1
