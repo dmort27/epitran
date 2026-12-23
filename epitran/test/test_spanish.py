@@ -28,6 +28,13 @@ class TestSpanish(unittest.TestCase):
     def test_sabado(self):
         self._derivation(u'sábado', u'sabado')
 
+    def test_accents_are_stripped(self):
+        # Composed (NFC) and decomposed (NFD) accents give the same segments.
+        for orth in (u'canci\u00f3n', u'cancio\u0301n'):
+            segs = [(cat, seg, phon) for cat, _, seg, phon, _ in self.epi.word_to_tuples(orth)]
+            self.assertEqual(segs, [('L', 'c', 'k'), ('L', 'a', 'a'), ('L', 'n', 'n'),
+                                    ('L', 'ci', 'si'), ('L', 'o', 'o'), ('L', 'n', 'n')])
+
     def test_gu_before_consonant(self):
         self._derivation(u"gusta", u"ɡusta")
         self._derivation(u"algunos", u"alɡunos")

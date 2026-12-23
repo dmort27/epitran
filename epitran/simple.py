@@ -356,8 +356,8 @@ class SimpleEpitran:
                 return [to_vector(seg) for seg in self.ft.ipa_segs(phon)]
 
         tuples = []
-        word = self.strip_diacritics.process(text)
-        word = unicodedata.normalize('NFD', word)
+        word = unicodedata.normalize('NFD', text)
+        word = self.strip_diacritics.process(word)
         if self.preproc:
             word = self.preprocessor.process(word)
         while word:
