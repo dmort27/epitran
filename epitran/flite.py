@@ -55,6 +55,8 @@ class Flite:
 
     def arpa_to_ipa(self, arpa_text: str, ligatures: bool = False) -> str:
         arpa_text = arpa_text.strip()
+        if not arpa_text:
+            return ''
         arpa_list = self.arpa_text_to_list(arpa_text)
         arpa_list = [re.sub(r'\d', '', d) for d in arpa_list]
         ipa_list = (self.arpa_map[d] for d in arpa_list)
@@ -180,7 +182,7 @@ class FliteLexLookup(Flite):
     """Flite G2P using lex_lookup."""
 
     def arpa_text_to_list(self, arpa_text: str) -> list[str]:
-        return arpa_text[1:-1].split(' ')
+        return arpa_text[1:-1].split()
 
     def english_g2p(self, text: str) -> str:
         text = self.normalize(text).lower()
