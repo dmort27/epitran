@@ -81,3 +81,4 @@ class TestBodo(unittest.TestCase):
         self._assert_trans("रामायन", "ramajɔn")
         self._assert_trans("रामायननि", "ramajɔnni")
         self._assert_trans("शिल्प", "ʃilp")
+        self._assert_trans("सरस्वती", "sɔrɔswɔti")
