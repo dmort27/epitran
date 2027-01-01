@@ -222,6 +222,7 @@ A few notes are in order regarding this data structure:
 | ben-Beng-red| Bengali (reduced)       |
 | ben-Beng-east| Eastern Bengali        |
 | bho-Deva    | Bhojpuri                |
+| brx-Deva    | Bodo                    |
 | bxk-Latn    | Bukusu                  |
 | cat-Latn    | Catalan                 |
 | ceb-Latn    | Cebuano                 |
